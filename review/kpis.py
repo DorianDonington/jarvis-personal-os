@@ -24,7 +24,7 @@ VERDE, AMBAR, ROJO, PAUSA, SIN = "🟢", "🟡", "🔴", "⏸", "—"
 HITOS = [("2026-11-25", 80.0, 22.0, 62.0), ("2026-12-20", 78.0, 20.0, 62.0),
          ("2027-01-31", 76.0, 18.0, 62.0), ("2027-03-31", 75.0, 16.0, 62.5), ("2027-06-30", 74.0, 15.0, 63.0)]
 OBJ = {"kcal": 2100, "prot": 160, "carb": 220, "grasa": 65, "cama": "00:15", "levantarse": "08:15",
-       "ffm_alarma": 61.0, "z2_semana": 150, "adherencia": 85.0}
+       "ffm_alarma": 60.0, "z2_semana": 150, "adherencia": 85.0}
 # Los valores de arriba son solo el respaldo: mandan objetivos/ y metas/ de JARVIS · Config (aplicar_config).
 KPI_OBJ = {"kcal_dia": "kcal", "prot_dia": "prot", "carb_dia": "carb", "grasa_dia": "grasa",
            "hora_acostarse": "cama", "hora_levantarse": "levantarse", "masa_libre_grasa_min": "ffm_alarma",
@@ -304,7 +304,7 @@ def finanzas(movs, a, b):
 
 
 def metas(filas, hoy):
-    """% de metas a 6 meses cumplidas (condición del tatuaje: ≥ 80 %) y avance por área."""
+    """% de metas a 6 meses cumplidas (condición de la recompensa: ≥ 80 %) y avance por área."""
     if filas is None:
         return {"metas_6m": kpi(None, "≥ 80 % el 30/06", SIN, "sin export de metas")}
     m6 = [m for m in filas if m.get("horizonte") == "6m"]
