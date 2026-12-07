@@ -1,0 +1,489 @@
+{
+ "_formato": "Contrato de cada colección. Tipos: str, num, int, bool, date (YYYY-MM-DD), ts (ISO con zona), hhmm, week (YYYY-Www), list, any; sufijo ? = admite null. Un enum es una lista; con null dentro admite null. 'id' es la regex del id del documento (y el campo id debe ser igual). Campos no listados se avisan como 'extra', no son error. 'opcional' = campos que pueden no existir (si existen, se valida su tipo).",
+ "food_log/comidas": {
+  "id": "^\\d{8}-\\d{4}-(desayuno|comida|cena|snack)$",
+  "campos": {
+   "id": "str",
+   "fecha": "date",
+   "hora": "hhmm",
+   "tipo": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ],
+   "descripcion": "str",
+   "kcal": "num",
+   "prot": "num",
+   "carb": "num",
+   "grasa": "num",
+   "n_items": "int",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "food_log/comida_items": {
+  "id": "^\\d{8}-\\d{4}-(desayuno|comida|cena|snack)-\\d+$",
+  "campos": {
+   "id": "str",
+   "comida_id": "str",
+   "fecha": "date",
+   "tipo": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ],
+   "n": "int",
+   "alimento": "str",
+   "gramos": "num?",
+   "kcal": "num",
+   "prot": "num",
+   "carb": "num",
+   "grasa": "num",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "gym_log/plan_sesiones": {
+  "id": "^\\d{8}-\\d+$",
+  "campos": {
+   "id": "str",
+   "semana": "week",
+   "fecha": "date",
+   "n": "int",
+   "tipo": [
+    "fuerza",
+    "carrera",
+    "cardio",
+    "core",
+    "movilidad"
+   ],
+   "titulo": "str",
+   "ejercicios": "str",
+   "hora": "hhmm",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "gym_log/sesiones": {
+  "id": "^\\d{8}-\\d+$",
+  "campos": {
+   "id": "str",
+   "plan_id": "str?",
+   "semana": "week",
+   "fecha": "date",
+   "n": "int",
+   "tipo": [
+    "fuerza",
+    "carrera",
+    "cardio",
+    "core",
+    "movilidad"
+   ],
+   "titulo": "str",
+   "estado": [
+    "hecha",
+    "parcial",
+    "no_realizada"
+   ],
+   "motivo": "str?",
+   "rpe": "num?",
+   "duracion_min": "num?",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "gym_log/series": {
+  "id": "^\\d{8}-\\d+-[a-z0-9_-]+$",
+  "campos": {
+   "id": "str",
+   "sesion_id": "str",
+   "fecha": "date",
+   "orden": "int",
+   "ejercicio_id": "str",
+   "series": "int?",
+   "reps_objetivo": "int?",
+   "reps_objetivo_max": "int?",
+   "reps_reales": "list?",
+   "reps_total": "int?",
+   "peso_kg": "num?",
+   "volumen_kg": "num?",
+   "e1rm_kg": "num?",
+   "rir": "num?",
+   "notas": "str?",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "gym_log/carrera": {
+  "id": "^\\d{8}-\\d+-\\d+$",
+  "campos": {
+   "id": "str",
+   "sesion_id": "str",
+   "fecha": "date",
+   "n": "int",
+   "tipo_bloque": [
+    "rodaje",
+    "series",
+    "tempo",
+    "test_5k",
+    "cinta",
+    "bici"
+   ],
+   "distancia_km": "num?",
+   "duracion_min": "num?",
+   "ritmo_min_km": "num?",
+   "fc_media": "num?",
+   "intervalos": "any",
+   "notas": "str?",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "gym_log/tests": {
+  "id": "^\\d{8}-[a-z0-9_-]+$",
+  "campos": {
+   "id": "str",
+   "fecha": "date",
+   "tipo": [
+    "5k",
+    "e1rm"
+   ],
+   "ejercicio_id": "str?",
+   "valor": "num",
+   "unidad": "str",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "gym_log/ejercicios": {
+  "id": "^[a-z0-9_-]+$",
+  "campos": {
+   "id": "str",
+   "nombre": "str",
+   "grupo": "str?",
+   "tipo": "str?",
+   "unidad": "str?"
+  }
+ },
+ "routine_log/catalogo": {
+  "id": "^[a-z0-9-]+$",
+  "campos": {
+   "id": "str",
+   "nombre": "str",
+   "bloque": [
+    "manana",
+    "tarde",
+    "noche"
+   ],
+   "hora": "hhmm",
+   "condicion": [
+    "siempre",
+    "si_evento_rehab",
+    "si_gym_hoy",
+    "si_gym_manana",
+    "opcional"
+   ],
+   "activa": "bool"
+  }
+ },
+ "routine_log/tareas": {
+  "id": "^\\d{8}-[a-z0-9-]+$",
+  "campos": {
+   "id": "str",
+   "fecha": "date",
+   "bloque": [
+    "manana",
+    "tarde",
+    "noche"
+   ],
+   "tarea_id": "str",
+   "prevista": "bool",
+   "hecha": [
+    true,
+    false,
+    null
+   ],
+   "motivo": "str?",
+   "si_entonces": "str?",
+   "fuente": [
+    "chat",
+    "oura",
+    "portal",
+    "sistema"
+   ],
+   "ts": "ts"
+  }
+ },
+ "decision_log/decisiones": {
+  "id": "^\\d{8}-(\\d{2}|p\\d+)$",
+  "campos": {
+   "id": "str",
+   "fecha": "date",
+   "tema": "str",
+   "decision": "str",
+   "motivo": "str?",
+   "rama": "str",
+   "tipo": [
+    "decision",
+    "compromiso",
+    "propuesta"
+   ],
+   "estado": [
+    "abierta",
+    "cerrada",
+    "cumplida",
+    "incumplida"
+   ],
+   "resultado": "str?",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "decision_log/pendientes": {
+  "id": "^[a-z0-9-]+$",
+  "campos": {
+   "id": "str",
+   "titulo": "str",
+   "rama": "str",
+   "prioridad": [
+    "alta",
+    "media",
+    "baja"
+   ],
+   "fecha_limite": "date?",
+   "siguiente_paso": "str",
+   "estado": [
+    "abierto",
+    "hecho",
+    "descartado"
+   ],
+   "evento_id": "str?",
+   "decision_id": "str?",
+   "creado": "date",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "config/registro": {
+  "id": "^[a-z0-9_]+$",
+  "campos": {
+   "id": "str",
+   "nombre": "str",
+   "ref": "str",
+   "tipo": "str"
+  }
+ },
+ "config/objetivos": {
+  "id": "^[a-z]+-[a-z0-9-]+-\\d{8}$",
+  "campos": {
+   "id": "str",
+   "modulo": [
+    "comida",
+    "fitness",
+    "rutinas",
+    "finanzas",
+    "jarvis"
+   ],
+   "kpi": "str",
+   "comparador": "str",
+   "valor": "any",
+   "unidad": "str",
+   "desde": "date",
+   "hasta": "date?",
+   "nota": "str?"
+  }
+ },
+ "config/metas": {
+  "id": "^[a-z0-9-]+$",
+  "opcional": [
+   "peso_kg",
+   "grasa_pct",
+   "ffm_kg"
+  ],
+  "campos": {
+   "id": "str",
+   "area": [
+    "fisico",
+    "trabajo",
+    "claude",
+    "social",
+    "finanzas",
+    "imagen"
+   ],
+   "horizonte": [
+    "base",
+    "1m",
+    "plan",
+    "6m",
+    "12m"
+   ],
+   "fecha_limite": "date",
+   "hito": "str",
+   "criterio": "str",
+   "progreso_actual": "num?",
+   "progreso_objetivo": "num?",
+   "estado": [
+    "pendiente",
+    "en_curso",
+    "cumplida",
+    "fallida"
+   ],
+   "evidencia": "str?",
+   "peso_kg": "num?",
+   "grasa_pct": "num?",
+   "ffm_kg": "num?",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "config/restricciones": {
+  "id": "^[a-z]+-\\d{4}$",
+  "opcional": [
+   "tareas_bloqueadas"
+  ],
+  "campos": {
+   "id": "str",
+   "zona": "str",
+   "estado": [
+    "activa",
+    "cerrada"
+   ],
+   "desde": "date",
+   "hasta": "date?",
+   "hasta_previsto": "date?",
+   "prohibido": "any",
+   "permitido": "any",
+   "afecta": "list",
+   "fuente_medica": "str?",
+   "nota": "str?",
+   "tareas_bloqueadas": "list",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "medidas/medidas": {
+  "id": "^\\d{8}$",
+  "campos": {
+   "id": "str",
+   "fecha": "date",
+   "peso_kg": "num?",
+   "grasa_pct": "num?",
+   "masa_libre_grasa_kg": "num?",
+   "grasa_visceral": "num?",
+   "cintura_cm": "num?",
+   "notas_foto": "str?",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "medidas/body": {
+  "id": "^\\d{4}-\\d{2}-\\d{2}$",
+  "campos": {
+   "id": "str",
+   "fecha": "date",
+   "hora": "hhmm?",
+   "peso_kg": "num",
+   "imc": "num?",
+   "grasa_pct": "num?",
+   "grasa_subcut_pct": "num?",
+   "grasa_visceral": "num?",
+   "agua_pct": "num?",
+   "musculo_pct": "num?",
+   "masa_osea_kg": "num?",
+   "proteina_pct": "num?",
+   "bmr_kcal": "num?",
+   "edad_corporal": "num?",
+   "masa_magra_kg": "num?",
+   "masa_libre_grasa_kg": "num?",
+   "fc": "num?",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "wishlist/articulos": {
+  "id": "^\\d{8}-[a-z0-9-]+$",
+  "campos": {
+   "id": "str",
+   "fecha": "date",
+   "articulo": "str",
+   "precio": "num?",
+   "prioridad": "str?",
+   "motivo": "str?",
+   "estado": [
+    "pendiente",
+    "aprobada",
+    "comprada",
+    "descartada"
+   ],
+   "veredicto": "str?",
+   "fuente": "str",
+   "ts": "ts"
+  }
+ },
+ "finance_log/categorias": {
+  "id": "^[a-z0-9_]+$",
+  "opcional": [
+   "tope_desde",
+   "nota"
+  ],
+  "campos": {
+   "id": "str",
+   "nombre": "str",
+   "tipo": [
+    "gasto",
+    "ingreso",
+    "traspaso",
+    "ahorro"
+   ],
+   "tope_mensual": "num?",
+   "tope_desde": "date?",
+   "nota": "str?"
+  }
+ },
+ "finance_log/reglas": {
+  "id": "^\\d+$",
+  "campos": {
+   "id": "str",
+   "patron": "str",
+   "categoria": "str",
+   "prioridad": "int"
+  }
+ },
+ "config/ejecuciones": {
+  "id": "^(manana|dq|radar|noche|repaso|revision)-\\d{8}$",
+  "campos": {
+   "id": "str",
+   "tarea": [
+    "manana",
+    "dq",
+    "radar",
+    "noche",
+    "repaso",
+    "revision"
+   ],
+   "fecha": "date",
+   "inicio": "ts",
+   "fin": "ts?",
+   "estado": [
+    "en_curso",
+    "ok",
+    "parcial",
+    "fallo",
+    "no_hecho"
+   ],
+   "filas": "int?",
+   "errores": "list",
+   "contesto": "bool?",
+   "resumen": "str?",
+   "fuente": "str",
+   "ts": "ts"
+  },
+  "opcional": [
+   "filas",
+   "contesto",
+   "resumen"
+  ]
+ }
+}

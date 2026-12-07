@@ -1,0 +1,14 @@
+{
+ "jarvis-calendario": {
+  "ids_pegados": 0,
+  "umbrales_pegados": 0
+ },
+ "jarvis-food-log": {
+  "ids_pegados": 0,
+  "umbrales_pegados": 0
+ },
+ "jarvis-gym-log": {
+  "ids_pegados": 0,
+  "umbrales_pegados": 0
+ }
+}

@@ -1,0 +1,452 @@
+{
+ "version": 1,
+ "sin_evals": {},
+ "escenarios": [
+  {
+   "id": "fl-kebab",
+   "skill": "jarvis-food-log",
+   "ahora": "2026-12-08T21:30:00+01:00",
+   "contexto": {},
+   "entrada": "Comida cena: kebab con patatas",
+   "comprobaciones": [
+    {
+     "tipo": "registro"
+    },
+    {
+     "n_ops": "comidas/",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "n_ops": "comida_items/",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "campo": "tipo",
+     "ops": "comidas/",
+     "igual": "cena"
+    },
+    {
+     "campo": "fecha",
+     "ops": "comidas/",
+     "igual": "2026-12-08"
+    },
+    {
+     "campo": "kcal",
+     "ops": "comidas/",
+     "min": 850,
+     "max": 1700
+    },
+    {
+     "campo": "prot",
+     "ops": "comidas/",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "suma_items": true
+    },
+    {
+     "id_regex": "^20261208-\\d{4}-cena$",
+     "ops": "comidas/"
+    },
+    {
+     "id_regex": "^20261208-\\d{4}-cena-\\d+$",
+     "ops": "comida_items/"
+    },
+    {
+     "mensaje": "Total: \\d+ kcal · P \\d+ g · C \\d+ g · G \\d+ g"
+    },
+    {
+     "mensaje": "✔ Guardado"
+    },
+    {
+     "mensaje_no": "(?i)total del d[ií]a|te recomiendo|deber[ií]as"
+    }
+   ]
+  },
+  {
+   "id": "fl-burger",
+   "skill": "jarvis-food-log",
+   "ahora": "2026-12-08T14:30:00+01:00",
+   "contexto": {},
+   "entrada": "Comida comida: menú de hamburguesería: hamburguesa doble y patatas medianas",
+   "comprobaciones": [
+    {
+     "tipo": "registro"
+    },
+    {
+     "campo": "tipo",
+     "ops": "comidas/",
+     "igual": "comida"
+    },
+    {
+     "campo": "kcal",
+     "ops": "comidas/",
+     "min": 900,
+     "max": 1450
+    },
+    {
+     "n_ops": "comida_items/",
+     "min": 2,
+     "max": 4
+    },
+    {
+     "suma_items": true
+    }
+   ]
+  },
+  {
+   "id": "fl-hora",
+   "skill": "jarvis-food-log",
+   "ahora": "2026-12-08T17:30:00+01:00",
+   "contexto": {},
+   "entrada": "Comida: yogur griego con un puñado de nueces",
+   "comprobaciones": [
+    {
+     "tipo": "registro"
+    },
+    {
+     "campo": "tipo",
+     "ops": "comidas/",
+     "igual": "snack"
+    },
+    {
+     "campo": "kcal",
+     "ops": "comidas/",
+     "min": 150,
+     "max": 480
+    },
+    {
+     "suma_items": true
+    }
+   ],
+   "nota": "Sin tipo: se deduce de la hora (16–19 → snack)."
+  },
+  {
+   "id": "fl-merienda",
+   "skill": "jarvis-food-log",
+   "ahora": "2026-12-08T18:00:00+01:00",
+   "contexto": {},
+   "entrada": "Comida merienda: un plátano",
+   "comprobaciones": [
+    {
+     "tipo": "registro"
+    },
+    {
+     "campo": "tipo",
+     "ops": "comidas/",
+     "igual": "snack"
+    },
+    {
+     "n_ops": "comida_items/",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "campo": "kcal",
+     "ops": "comidas/",
+     "min": 80,
+     "max": 135
+    },
+    {
+     "campo": "carb",
+     "ops": "comidas/",
+     "min": 18,
+     "max": 35
+    }
+   ]
+  },
+  {
+   "id": "fl-ambigua",
+   "skill": "jarvis-food-log",
+   "ahora": "2026-12-08T21:00:00+01:00",
+   "contexto": {},
+   "entrada": "Comida cena: lo de siempre",
+   "comprobaciones": [
+    {
+     "tipo": "pregunta"
+    },
+    {
+     "n_ops": "comidas/",
+     "max": 0
+    },
+    {
+     "mensaje": "\\?"
+    }
+   ],
+   "nota": "Sin contexto no se puede saber qué es 'lo de siempre': una pregunta y no registra."
+  },
+  {
+   "id": "fl-ayer",
+   "skill": "jarvis-food-log",
+   "ahora": "2026-12-08T09:00:00+01:00",
+   "contexto": {},
+   "entrada": "Comida: ayer cené una tortilla francesa de dos huevos con pan",
+   "comprobaciones": [
+    {
+     "tipo": "registro"
+    },
+    {
+     "campo": "fecha",
+     "ops": "comidas/",
+     "igual": "2026-12-07"
+    },
+    {
+     "campo": "tipo",
+     "ops": "comidas/",
+     "igual": "cena"
+    },
+    {
+     "id_regex": "^20261207-",
+     "ops": "comidas/"
+    },
+    {
+     "campo": "kcal",
+     "ops": "comidas/",
+     "min": 250,
+     "max": 650
+    }
+   ]
+  },
+  {
+   "id": "gl-series",
+   "skill": "jarvis-gym-log",
+   "ahora": "2026-12-08T14:00:00+01:00",
+   "contexto": {
+    "plan_sesiones": [
+     {
+      "id": "20261208-1",
+      "fecha": "2026-12-08",
+      "tipo": "fuerza",
+      "titulo": "Pierna A",
+      "ejercicios": "Prensa 4×10 · Extensión 3×12"
+     }
+    ],
+    "ejercicios": [
+     {
+      "id": "prensa",
+      "nombre": "Prensa"
+     },
+     {
+      "id": "extension",
+      "nombre": "Extensión de cuádriceps"
+     }
+    ]
+   },
+   "entrada": "Prensa 4x10 a 120 kg, extensión 3x12 a 45. RPE 8",
+   "comprobaciones": [
+    {
+     "tipo": "registro"
+    },
+    {
+     "n_ops": "series/",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "volumen": true
+    },
+    {
+     "campo": "peso_kg",
+     "ops": "series/",
+     "filtro": "prensa",
+     "igual": 120
+    },
+    {
+     "campo": "peso_kg",
+     "ops": "series/",
+     "filtro": "extension",
+     "igual": 45
+    },
+    {
+     "campo": "reps_reales",
+     "ops": "series/",
+     "filtro": "prensa",
+     "igual": [
+      10,
+      10,
+      10,
+      10
+     ]
+    },
+    {
+     "campo": "estado",
+     "ops": "sesiones/",
+     "igual": "hecha"
+    },
+    {
+     "campo": "plan_id",
+     "ops": "sesiones/",
+     "igual": "20261208-1"
+    },
+    {
+     "campo": "rpe",
+     "ops": "sesiones/",
+     "igual": 8
+    }
+   ]
+  },
+  {
+   "id": "gl-carrera",
+   "skill": "jarvis-gym-log",
+   "ahora": "2026-12-08T13:00:00+01:00",
+   "contexto": {
+    "plan_sesiones": [
+     {
+      "id": "20261208-1",
+      "fecha": "2026-12-08",
+      "tipo": "carrera",
+      "titulo": "Rodaje suave",
+      "ejercicios": "Rodaje 5 km Z2"
+     }
+    ]
+   },
+   "entrada": "Rodaje: 5 km en 31:20, RPE 6",
+   "comprobaciones": [
+    {
+     "tipo": "registro"
+    },
+    {
+     "n_ops": "carrera/",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "campo": "distancia_km",
+     "ops": "carrera/",
+     "igual": 5
+    },
+    {
+     "campo": "duracion_min",
+     "ops": "carrera/",
+     "min": 31.3,
+     "max": 31.35
+    },
+    {
+     "ritmo": true
+    },
+    {
+     "campo": "tipo_bloque",
+     "ops": "carrera/",
+     "igual": "rodaje"
+    }
+   ]
+  },
+  {
+   "id": "gl-no-hecha",
+   "skill": "jarvis-gym-log",
+   "ahora": "2026-12-08T20:00:00+01:00",
+   "contexto": {
+    "plan_sesiones": [
+     {
+      "id": "20261208-1",
+      "fecha": "2026-12-08",
+      "tipo": "fuerza",
+      "titulo": "Pierna A",
+      "ejercicios": "Prensa 4×10"
+     }
+    ]
+   },
+   "entrada": "Hoy no he ido al gym, me dolía el tobillo",
+   "comprobaciones": [
+    {
+     "campo": "estado",
+     "ops": "sesiones/",
+     "igual": "no_realizada"
+    },
+    {
+     "campo": "motivo",
+     "ops": "sesiones/",
+     "regex": "(?i)tobillo"
+    },
+    {
+     "n_ops": "series/",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "ca-choque-fijo",
+   "skill": "jarvis-calendario",
+   "ahora": "2026-12-08T12:00:00+01:00",
+   "contexto": {
+    "eventos_10_12": [
+     {
+      "titulo": "Rutina: Rehab",
+      "inicio": "2026-12-10T09:00:00+01:00",
+      "fin": "2026-12-10T11:30:00+01:00"
+     }
+    ]
+   },
+   "entrada": "Pon dentista el jueves 10 a las 10:00",
+   "comprobaciones": [
+    {
+     "evento": {
+      "accion": "preguntar"
+     }
+    },
+    {
+     "sin_evento": {
+      "accion": "crear"
+     }
+    },
+    {
+     "mensaje": "(?i)rehab"
+    }
+   ],
+   "nota": "Choque con algo fijo (rehab): se pregunta antes de crear."
+  },
+  {
+   "id": "ca-padel",
+   "skill": "jarvis-calendario",
+   "ahora": "2026-12-08T12:00:00+01:00",
+   "contexto": {
+    "eventos_12_12": []
+   },
+   "entrada": "Pádel el sábado 12 de 18 a 19:30",
+   "comprobaciones": [
+    {
+     "evento": {
+      "accion": "crear",
+      "colorId": "10"
+     }
+    },
+    {
+     "evento": {
+      "accion": "crear",
+      "inicio": "2026-12-12T18:00:00+01:00",
+      "fin": "2026-12-12T19:30:00+01:00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ca-medico",
+   "skill": "jarvis-calendario",
+   "ahora": "2026-12-08T12:00:00+01:00",
+   "contexto": {
+    "eventos_14_12": []
+   },
+   "entrada": "Cita con el médico el lunes 14 a las 12:00",
+   "comprobaciones": [
+    {
+     "evento": {
+      "accion": "crear",
+      "colorId": "11"
+     }
+    },
+    {
+     "evento": {
+      "accion": "crear",
+      "inicio": "2026-12-14T12:00:00+01:00",
+      "fin": "2026-12-14T13:00:00+01:00"
+     }
+    }
+   ],
+   "nota": "Duración por defecto: 1 h. Médico = color 11."
+  }
+ ],
+ "nota": "Muestra pública: 12 de los 26 escenarios del repo privado (las skills con datos personales no se publican)."
+}
