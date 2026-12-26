@@ -2,11 +2,15 @@
 
 > **The code decides; the LLM explains and pushes.**
 
-JARVIS is my personal assistant for food, training, routines and money. It runs every day on Claude: scheduled sessions, skills, artifact databases and MCP connectors. Data comes from a smart ring, a bank, a smart scale and voice notes. It plans the day, asks me at night what I actually did, closes the books on its own and runs a weekly review against versioned goals.
+JARVIS is my personal assistant for food, training, routines and money. It runs on a daily schedule on Claude: scheduled sessions, skills, artifact databases and MCP connectors. Data comes from a smart ring, a bank, a smart scale and voice notes. It plans the day, asks me at night what I actually did, closes the books on its own and runs a weekly review against versioned goals.
 
-This repo is the **public, sanitized core**: the deterministic engine, the data contract, the observability layer and the eval harness. Personal data, private skills and the raw data pipelines stay in a private repo.
+This repo is the **public, sanitized core** (a snapshot of v2, 8 December 2026): the deterministic engine, the data contract, the observability layer and the eval harness. Personal data, private skills and the raw data pipelines stay in a private repo.
 
 ---
+
+![JARVIS home screen, with sample data](docs/home.jpg)
+
+*The home screen of the private app, with sample data. Each point on the orbit is a task of the day.*
 
 ## Why this exists: the audit
 
@@ -70,7 +74,7 @@ No rule is decided by reasoning.
 | `jarvis/evals.py` + `evals/` | **The LLM runs the skill; the code grades it.** Scenarios have a fixed context, a user message and declarative checks: ranges, sums, ids, calendar colours, forbidden phrases… | ✔ |
 | `review/kpis.py` | Weekly review: one **North Star** (weekly adherence ≥ 85 %) plus routines, training, food, finance, goals and system health | ✔ |
 
-`skills/` holds 3 of the 12 production skills, sanitized: food log, gym log and calendar. `evals/` holds the 12 scenarios that cover them (26 in the private repo).
+`skills/` holds 3 of the 12 production skills, sanitized: food log, gym log and calendar. `evals/` holds the 12 scenarios that cover them. The production system has since dropped its eval suite: see [Since v2](#since-v2).
 
 ## Run it
 
@@ -107,17 +111,28 @@ See [`docs/case-study.md`](docs/case-study.md). In short:
 | Morning load | an LLM copying rows (≈ 20 min) | a script computing a diff; the prompt has ≈ 35 % less text. Duration is now measured by heartbeat. |
 | Observability | "session ended" | heartbeat per task; the first night it caught a check-in that never ran because of a usage limit |
 | Skills | unversioned review cards | repo is the source; lint in CI; debt frozen (39 ids, 18 thresholds) |
-| Self-improvement | changes with no safety net | a change is only proposed if it passes its skill's evals, and it adds a scenario that reproduces the correction |
+| Self-improvement | changes with no safety net | every change goes through tests, CI and a separate reviewer agent (the eval gate designed for v2 was later dropped) |
 
 Bugs the new code surfaced on real data in its first hour:
 - naps overwriting three nights of sleep data;
 - a half-synced night that would have marked "bedtime" as failed;
 - tasks blocked by a medical restriction being counted as failures.
 
+## Since v2
+
+The private system kept moving after this snapshot. By 26 December 2026:
+
+- **Own interface.** A single web app replaced the chat as the main place to use JARVIS: today's plan, food, training, to-dos, and the morning and evening check-ins.
+- **Separate roles for agents.** One agent builds. Another challenges each architectural proposal before any code is written, and a third reviews the pull request with a clean context. Merging now needs its approval and a green CI. 75 pull requests merged so far, with 412 tests.
+- **31 % cheaper to run.** The daily routine went from $7.01 (11 Dec) to $4.83 (19 Dec) at list price, not counting the weekly load. Two changes did most of it: tool results go to files instead of through the model, and slow-moving data loads once a week.
+- **The evals were retired.** The private suite had 27 scenarios, but they were never run as a routine, so they protected nothing. Unit tests, CI and the reviewer do that job now. The harness stays in this repo because the idea is still useful: grading an LLM's output with code.
+- **It still fails.** The scheduled jobs did not run on 15–17 December, and were cut off again on 21–24 December, because the account hit its usage limit.
+
 ## What I learned
 
 - **LLMs are great at language and terrible at being the database.** Copying data with a model costs about as much as writing it twice, and it fails silently.
 - **"It ran" is not "it worked."** Observability for agents means checking what was supposed to happen, not whether the process exited.
+- **An eval nobody runs is decoration.** I built the suite before I had a habit of running it, and ended up deleting it from production.
 - **Evals don't need an LLM judge to be useful.** Most of what matters (did it log the right thing, in the right shape, without touching what it shouldn't?) can be checked by code. The judge is only needed for tone.
 - **Ratchets beat big-bang refactors.** Freeze the debt, forbid it from growing, and pay it down in passing.
 - **Pick one number.** About 30 KPIs let me feel productive. One North Star (weekly adherence) tells me whether the system is actually helping.

@@ -29,7 +29,7 @@ I reviewed the whole system as an outside auditor would. That one day of review 
 | 1 · Contract + backup | 100 % valid rows; daily backup in git | 22 schemas. The first run found 4 real defects (two malformed ids, a missing field, a bike ride stored as a run). 487 rows backed up. |
 | 2 · Rules in code | Rules covered by tests; morning load under 5 min | `rutinas`, `cargas` and `agenda`, each returning operation batches with `ifVersion`. The morning prompt lost ≈ 35 % of its text. |
 | 3 · Heartbeats | Real failures detected within a day | Six scheduled tasks write `running` → `ok / partial / failed / not_answered`. A health panel and a weekly reliability KPI. |
-| 4 · Skills as code + evals | No skill change without green evals | Skills live in the repo. A lint with a debt ratchet runs in CI, and a daily check compares installed skills with the repo. 26 scenarios are graded by code. |
+| 4 · Skills as code + evals | No skill change without green evals | Partly met. Skills live in the repo, a lint with a debt ratchet runs in CI, and a daily check compares installed skills with the repo. The eval gate was built but never became a habit, and was dropped on 19 December. |
 
 ## Things that only showed up with real data
 - **Naps overwrite nights.** The ring API returns several sleep periods per day, and a naive download replaced three nights with naps. Fixed twice: in the downloader (merge by period id, keep the longest long-sleep) and in the loader (never overwrite a night with one that has more than 2 h less sleep).
@@ -50,7 +50,7 @@ A scenario looks like this:
    {"mensaje": "Total: \\d+ kcal · P \\d+ g · C \\d+ g · G \\d+ g"}]}
 ```
 
-A session acts as the skill, with no writes. It saves the operations it *would* have written, then `jarvis.evals` grades them. The weekly self-improvement loop:
+A session acts as the skill, with no writes. It saves the operations it *would* have written, then `jarvis.evals` grades them. The weekly self-improvement loop, as designed:
 1. runs the full suite as a baseline;
 2. turns each correction I made during the week into an exact edit plus a new scenario that reproduces it;
 3. proposes the edit only if every scenario of that skill passes.
@@ -60,4 +60,4 @@ Grading by code checks data, shape and rules. Tone is guarded only by forbidden 
 ## What I'd do next
 - Measure the morning load time and the weekly reliability for a month, and publish the series.
 - Pay down the skill debt (hard-coded ids and thresholds) until the ratchet reaches zero.
-- Move the evening check-in to a structured, one-tap answer, so that answering costs less than ignoring it.
+- ~~Move the evening check-in to a structured answer, so that answering costs less than ignoring it.~~ Done: it is now answered in the app.
